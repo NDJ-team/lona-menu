@@ -1,0 +1,22 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Лона: админ-панель</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:520px;padding:16px;background:#4f5c43;color:#f5eedc;font:17px/1.4 Georgia,serif}
+form,.row{background:#f5eedc;color:#3c4832;border-radius:14px;padding:14px;margin-bottom:12px}
+input,textarea,select,button{font:inherit;width:100%;padding:10px;margin:4px 0;border:1px solid #8a8f70;border-radius:10px;background:#fffdf6;color:#3c4832}
+button{background:#4f5c43;color:#f5eedc;cursor:pointer}.two{display:flex;gap:8px}[hidden]{display:none}
+</style></head><body>
+<p><a href="index.html" style="color:#f5eedc">← На сайт</a></p><h1>Админ-панель «Лона»</h1><p id="msg" role="status"></p>
+<form id="login" hidden><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Пароль" required><button>Войти</button></form>
+<div id="panel" hidden>
+<form id="dish"><b id="mode">Новое блюдо</b><input type="hidden" name="id">
+<input name="category" list="cats" placeholder="Категория" required><datalist id="cats"><option>Кофе<option>Чай<option>Пицца<option>Десерты</datalist>
+<input name="name" placeholder="Название" required><textarea name="description" placeholder="Описание"></textarea>
+<div class="two"><input name="size" placeholder="Размер (необязательно)"><input name="price" type="number" min="0" placeholder="Цена, сом" required></div>
+<div class="two"><input name="size2" placeholder="Второй размер"><input name="price2" type="number" min="0" placeholder="Вторая цена"></div>
+<label>Фото<input name="photo" type="file" accept="image/*"></label>
+<label><input name="available" type="checkbox" checked style="width:auto"> В наличии</label>
+<button>Сохранить</button><button type="reset">Очистить</button></form>
+<div id="list"></div><button id="out">Выйти</button></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><script src="admin.js"></script></body></html>

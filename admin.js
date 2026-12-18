@@ -1,0 +1,68 @@
+const $ = s => document.querySelector(s);
+const say = t => { $('#msg').textContent = t; if (t) scrollTo(0, 0); };
+if (!SUPABASE_URL || !SUPABASE_KEY) { say('Сначала заполните config.js'); throw new Error('no config'); }
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const login = $('#login'), form = $('#dish'), f = form.elements;
+
+async function show() {
+  const { data: { session } } = await db.auth.getSession();
+  login.hidden = !!session; $('#panel').hidden = !session;
+  if (session) load();
+}
+login.onsubmit = async e => {
+  e.preventDefault();
+  const { error } = await db.auth.signInWithPassword({ email: login.elements.email.value, password: login.elements.password.value });
+  say(error ? 'Не получилось войти: проверьте email и пароль' : ''); show();
+};
+$('#out').onclick = async () => { await db.auth.signOut(); show(); };
+
+async function load() {
+  const { data, error } = await db.from('dishes').select('*').order('category').order('id');
+  if (error) return say('Ошибка загрузки: ' + error.message);
+  $('#list').textContent = '';
+  data.forEach(d => {
+    const row = document.createElement('div'); row.className = 'row';
+    row.append(`${d.category}: ${d.name}, ${d.price} сом${d.available ? '' : ' (нет в наличии)'}`);
+    const btn = (text, fn) => { const b = document.createElement('button'); b.textContent = text; b.onclick = fn; row.append(b); };
+    btn('Изменить', () => {
+      form.reset();
+      for (const k of ['id', 'category', 'name', 'description', 'size', 'price', 'size2', 'price2']) f[k].value = d[k] ?? '';
+      f.available.checked = d.available; $('#mode').textContent = 'Изменить: ' + d.name; form.scrollIntoView();
+    });
+    btn('Удалить', async () => {
+      if (!confirm(`Удалить «${d.name}»?`)) return;
+      const { data: gone, error } = await db.from('dishes').delete().eq('id', d.id).select();
+      say(error || !gone.length ? 'Не удалено: нет прав или ошибка' : 'Удалено'); load();
+    });
+    $('#list').append(row);
+  });
+}
+
+// уменьшаем фото перед загрузкой
+async function shrink(file) {
+  const img = await createImageBitmap(file), k = Math.min(1, 900 / Math.max(img.width, img.height));
+  const c = document.createElement('canvas'); c.width = img.width * k; c.height = img.height * k;
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return new Promise(r => c.toBlob(r, 'image/jpeg', .85));
+}
+form.onreset = () => { f.id.value = ''; $('#mode').textContent = 'Новое блюдо'; };
+form.onsubmit = async e => {
+  e.preventDefault(); say('Сохраняем…');
+  try {
+    const row = { category: f.category.value.trim(), name: f.name.value.trim(), description: f.description.value.trim(),
+      size: f.size.value.trim(), price: +f.price.value, size2: f.size2.value.trim(),
+      price2: f.price2.value === '' ? null : +f.price2.value, available: f.available.checked };
+    if (f.photo.files[0]) {
+      const path = Date.now() + '.jpg';
+      const up = await db.storage.from('photos').upload(path, await shrink(f.photo.files[0]), { contentType: 'image/jpeg' });
+      if (up.error) throw up.error;
+      row.photo_url = db.storage.from('photos').getPublicUrl(path).data.publicUrl;
+    }
+    const q = f.id.value ? db.from('dishes').update(row).eq('id', f.id.value) : db.from('dishes').insert(row);
+    const { data, error } = await q.select();
+    if (error) throw error;
+    if (!data.length) throw new Error('нет прав администратора');
+    form.reset(); say('Сохранено'); load();
+  } catch (err) { say('Не сохранено: ' + err.message); }
+};
+show();
