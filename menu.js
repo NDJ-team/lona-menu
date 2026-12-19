@@ -34,7 +34,7 @@
       data.filter(d => d.category === cat).forEach(d => {
         const card = el('button', 'card'), pic = el('span', 'pic');
         const img = el('img'); img.alt = ''; img.loading = 'lazy'; img.style.cssText = 'width:100%;height:100%;object-fit:cover';
-        img.src = d.photo_url || 'img/' + (ART[cat] || 'plate') + '.jpg'; // нет фото: наша картинка категории
+        img.src = d.photo_url || 'img/' + (ART[cat] || 'plate') + '.jpg?v=3'; // нет фото: наша картинка категории
         pic.append(img);
         const som = T[l].som;
         const label = !d.available ? T[l].out : d.price2 != null ? `${d.size} ${d.price} / ${d.size2} ${d.price2} ${som}` : `${d.price} ${som}`;
