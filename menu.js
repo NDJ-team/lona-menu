@@ -60,12 +60,18 @@ const dishIllustration = (name = '', category = '') => {
     '<g fill="#f8e6bb" stroke="#cda978"><rect x="46" y="46" width="12" height="12" rx="3" transform="rotate(15 52 52)"/><rect x="61" y="58" width="12" height="12" rx="3" transform="rotate(-15 67 64)"/></g>' +
     '<path d="M67 12L59 58" stroke="#718355" stroke-width="3" fill="none"/><circle cx="80" cy="29" r="11" fill="#e7ac4e"/><circle cx="80" cy="29" r="8" fill="#f6ce70"/><path d="M80 21V37M72 29H88M74 23L86 35M86 23L74 35" fill="none" stroke="#d5903f"/>' +
     '<ellipse cx="60" cy="29" rx="23" ry="5" fill="none"/><path d="M44 39L49 78" stroke="#fff0d0" stroke-width="2.5"/>';
+  const eggs = saucer +
+    '<path d="M28 53Q30 43 43 43Q52 35 63 42Q76 38 83 49Q93 58 82 67Q70 75 56 70Q42 76 30 65Q23 59 28 53Z" fill="#fff0cd"/>' +
+    '<circle cx="48" cy="54" r="9" fill="#e7a23d" stroke="#c67e29"/><circle cx="69" cy="56" r="8" fill="#e7a23d" stroke="#c67e29"/>' +
+    '<path d="M43 50q3-4 7-2m15 5q3-3 6-2" fill="none" stroke="#ffdc79" stroke-width="2"/>' +
+    '<g transform="translate(37 68) rotate(-22) scale(.5)">'+leaf+'</g>';
   let drawing;
-  if (/бургер|burger/.test(title)) drawing = burger;
+  if (/яичниц|омлет|яйц|eggs|omelet/.test(title)) drawing = eggs;
+  else if (/бургер|burger/.test(title)) drawing = burger;
   else if (/коктейль|лимонад|смузи|фреш|сок|айс|lemonade|smoothie/.test(title)) drawing = cold;
   else if (/круассан|croissant/.test(title)) drawing = croissant;
   else if (/чизкейк|cheesecake|торт|пирож|десерт/.test(title)) drawing = cheesecake;
-  else if (/пепперони|pepperoni/.test(title)) drawing = pizza(true);
+  else if (/пеп+ерон|pepperoni/.test(title)) drawing = pizza(true);
   else if (/маргарита|margherita/.test(title)) drawing = pizza(false);
   else if (/облепих/.test(title)) drawing = teaCup(true);
   else if (/жасмин|зел[её]ный чай/.test(title)) drawing = teaCup(false);
@@ -127,19 +133,24 @@ document.querySelectorAll('main section .card').forEach(card => {
       const grid = el('div', 'grid');
       data.filter(d => d.category === cat).forEach(d => {
         const card = el('button', 'card'), pic = el('span', 'pic');
-        if (d.photo_url) {
-          const img = el('img'); img.alt = ''; img.loading = 'lazy';
-          img.style.cssText = 'width:100%;height:100%;object-fit:cover';
-          img.src = d.photo_url;
-          img.onerror = () => { pic.innerHTML = dishIllustration(d.name, cat); };
-          pic.append(img);
-        } else pic.innerHTML = dishIllustration(d.name, cat);
+        pic.innerHTML = dishIllustration(d.name, cat);
         const som = T[l].som;
         const label = !d.available ? T[l].out : d.price2 != null ? `${d.size} ${d.price} / ${d.size2} ${d.price2} ${som}` : `${d.price} ${som}`;
         const name = tr(d, 'name', l);
         card.append(pic, el('span', 'n', name), el('span', 'ds', tr(d, 'description', l)), el('span', 'pr', label));
         if (!d.available) card.style.opacity = .6;
-        card.onclick = () => { q('.pic').innerHTML = pic.innerHTML; q('#t').textContent = name; q('#d').textContent = tr(d, 'description', l); q('#p').textContent = label; m.showModal(); };
+        card.onclick = () => {
+          const detailPic = q('.pic');
+          detailPic.innerHTML = pic.innerHTML;
+          if (d.photo_url) {
+            const img = el('img'); img.alt = name;
+            img.style.cssText = 'width:100%;height:100%;object-fit:cover';
+            img.onerror = () => { detailPic.innerHTML = pic.innerHTML; };
+            img.src = d.photo_url;
+            detailPic.replaceChildren(img);
+          }
+          q('#t').textContent = name; q('#d').textContent = tr(d, 'description', l); q('#p').textContent = label; m.showModal();
+        };
         grid.append(card);
       });
       sec.append(h, grid); footer.before(sec);
