@@ -1,3 +1,95 @@
+// Illustrations used when a dish has no photo.
+const dishIllustration = (name = '', category = '') => {
+  const title = name.toLocaleLowerCase('ru');
+  const group = category.toLocaleLowerCase('ru');
+  const leaf = '<path d="M0 0Q8-12 20-8Q17 2 0 0Z" fill="#718355"/><path d="M1 0L16-7" fill="none" stroke="#4d633d" stroke-width="1"/>';
+  const saucer = '<ellipse cx="59" cy="83" rx="41" ry="12" fill="#76533d" opacity=".18"/><ellipse cx="57" cy="79" rx="42" ry="12" fill="#d5b98e"/><ellipse cx="57" cy="76" rx="42" ry="12" fill="#f7e9ce"/><ellipse cx="57" cy="76" rx="32" ry="8" fill="none" stroke="#c6aa81" stroke-width="1"/>';
+  const cup = (coffee, art) => saucer +
+    '<path d="M82 48C108 42 107 68 82 68L79 61C96 64 98 50 83 55Z" fill="#ead6b1"/>' +
+    '<path d="M25 48L29 67Q33 81 56 81Q79 81 84 65L88 48Z" fill="#e7cda5"/>' +
+    '<path d="M30 57Q34 73 45 76" fill="none" stroke="#fff1d6" stroke-width="3"/>' +
+    '<ellipse cx="56" cy="48" rx="32" ry="16" fill="#faedcf"/>' +
+    '<ellipse cx="56" cy="48" rx="27" ry="12" fill="' + coffee + '" stroke="#a86a36" stroke-width="1"/>' + art;
+  const heart = '<path d="M56 55C46 52 42 48 47 45Q51 42 56 47Q61 41 66 45C70 49 64 53 56 55Z" fill="#f9e7be" stroke="none"/>';
+  const rosetta = '<g fill="none" stroke="#f7e2b6" stroke-width="2"><path d="M55 56Q58 49 60 41M56 52Q48 53 45 48Q51 48 57 51M58 48Q51 48 49 44Q55 44 59 47M57 51Q65 52 69 47Q64 46 59 49M60 46Q66 45 67 42Q63 41 60 44"/></g>';
+  const teaCup = (orange) => saucer +
+    '<path d="M82 50C106 46 105 68 83 69L81 63C96 64 98 53 84 56Z" fill="#e5ca9d"/>' +
+    '<path d="M25 50L30 67Q34 80 56 80Q79 80 84 66L88 50Z" fill="' + (orange ? '#e8b16d' : '#c2cb9a') + '"/>' +
+    '<ellipse cx="56" cy="50" rx="32" ry="15" fill="#f7e7c7"/><ellipse cx="56" cy="50" rx="27" ry="11" fill="' + (orange ? '#c77a2c' : '#a7a355') + '"/>' +
+    '<path d="M36 57Q39 72 48 74" fill="none" stroke="#fff0ce" stroke-width="2"/>' +
+    (orange ? '<g fill="#ed9a28" stroke="#a85c22" stroke-width="1"><circle cx="47" cy="48" r="3"/><circle cx="55" cy="53" r="3"/><circle cx="62" cy="47" r="3"/><circle cx="68" cy="51" r="2.5"/></g>' : '<g transform="translate(65 47) rotate(-15) scale(.55)">' + leaf + '</g><g fill="#fff1cf" stroke="#b8a47d" stroke-width=".7"><circle cx="47" cy="48" r="3"/><circle cx="43" cy="51" r="3"/><circle cx="49" cy="53" r="3"/><circle cx="51" cy="49" r="3"/></g>');
+  const pizza = (pepperoni) =>
+    '<ellipse cx="60" cy="67" rx="43" ry="34" fill="#795238" opacity=".18" stroke="none"/>' +
+    '<ellipse cx="60" cy="61" rx="44" ry="35" fill="#be7939"/><ellipse cx="60" cy="57" rx="44" ry="35" fill="#e3a85c"/>' +
+    '<ellipse cx="60" cy="57" rx="37" ry="28" fill="#b64e32"/><ellipse cx="60" cy="56" rx="33" ry="25" fill="#edc575" stroke="#d69a47"/>' +
+    (pepperoni ? [[42,44],[66,39],[78,54],[54,58],[38,64],[68,72]].map(([x,y]) => '<ellipse cx="'+x+'" cy="'+y+'" rx="7" ry="5.5" fill="#b84d36" stroke="#8d3928"/><path d="M'+(x-3)+' '+y+'l3-2m2 4 2-1" stroke="#e39562" fill="none"/>').join('') :
+      [[42,46],[68,42],[77,60],[51,66],[34,59],[65,73]].map(([x,y]) => '<ellipse cx="'+x+'" cy="'+y+'" rx="7" ry="5" fill="#f6e4ac" stroke="#d7ae68"/><g transform="translate('+(x-2)+' '+(y+2)+') rotate(-30) scale(.48)">'+leaf+'</g>').join('')) +
+    '<path d="M24 48l4-5m5-9 6-3m15-5 7-1m18 7 6 4m8 12 3 5m-10 24 5-4m-38 14 7 1m-27-9 5 4" stroke="#ae7135" fill="none"/>';
+  const cheesecake =
+    '<ellipse cx="59" cy="87" rx="43" ry="10" fill="#795238" opacity=".2" stroke="none"/>' +
+    '<ellipse cx="59" cy="83" rx="43" ry="10" fill="#f6e8c9" stroke="#c7ab81"/>' +
+    '<path d="M22 58L78 35L98 49L98 76L40 87L22 73Z" fill="#bb8146"/>' +
+    '<path d="M22 53L78 30L98 44L98 68L40 80L22 66Z" fill="#efd49a"/>' +
+    '<path d="M22 53L40 67L98 44L78 30Z" fill="#f7e3ad"/>' +
+    '<path d="M40 67L98 44L98 68L40 80Z" fill="#f3d99d"/>' +
+    '<path d="M22 53L40 67L40 80L22 66Z" fill="#d9b47b"/>' +
+    '<path d="M23 52L77 29L98 43L40 64Z" fill="#c46a45"/>' +
+    '<path d="M32 51L75 33" stroke="#e69a65" fill="none"/>' +
+    '<g fill="#a83f35" stroke="#84382d"><circle cx="64" cy="35" r="6"/><circle cx="73" cy="38" r="5"/><circle cx="69" cy="30" r="5"/></g><g transform="translate(70 29) rotate(-20) scale(.65)">'+leaf+'</g>';
+  const croissant =
+    '<ellipse cx="60" cy="84" rx="42" ry="9" fill="#795238" opacity=".2" stroke="none"/>' +
+    '<path d="M19 72Q12 48 32 37Q43 29 60 34Q78 27 94 39Q109 53 99 75L87 82L82 67Q66 76 49 70L37 83Q24 82 19 72Z" fill="#c77a30"/>' +
+    '<path d="M19 68Q15 49 33 39Q44 35 54 39L47 68L36 80Q23 77 19 68Z" fill="#e4a54e"/>' +
+    '<path d="M90 39Q106 47 100 67L91 78L81 67L74 39Z" fill="#d68d38"/>' +
+    '<path d="M39 37Q57 29 75 36L86 64Q70 76 48 67Z" fill="#efb65d"/>' +
+    '<path d="M46 38Q51 53 55 68M58 34Q64 49 68 70M72 37Q77 49 80 64M27 44Q32 59 41 70M91 44Q88 57 85 64" fill="none" stroke="#b46b29" stroke-width="2"/>' +
+    '<path d="M46 40Q57 36 65 39M23 53Q26 47 31 45M80 40Q89 41 94 48" fill="none" stroke="#ffda87" stroke-width="2.5"/>';
+  const burger =
+    '<ellipse cx="60" cy="90" rx="42" ry="8" fill="#795238" opacity=".2" stroke="none"/>' +
+    '<path d="M22 72H98L94 82Q88 91 60 91Q30 91 25 82Z" fill="#d58d40"/>' +
+    '<path d="M23 68Q36 62 48 68T73 68T97 67L97 77Q84 81 69 77T43 78T23 75Z" fill="#765035"/>' +
+    '<path d="M25 64L51 64L67 76L85 65L96 65L93 71L27 72Z" fill="#efbb48"/>' +
+    '<path d="M20 60Q29 53 39 59T59 58T79 59T100 57L96 66Q87 72 76 65T56 68T36 65T20 65Z" fill="#7c954e"/>' +
+    '<path d="M23 57Q22 29 60 25Q97 27 98 57Q61 66 23 57Z" fill="#e7a84d"/>' +
+    '<path d="M29 48Q35 32 54 30" fill="none" stroke="#ffdb88" stroke-width="3"/>' +
+    '<path d="M39 42l4-2m8-5 4 2m10-4 4 2m10 5 4-2m-28 8 4-2m12 2 4 1" stroke="#f7dc98" stroke-width="2.5"/>';
+  const cold = '<ellipse cx="60" cy="92" rx="26" ry="6" fill="#795238" opacity=".2" stroke="none"/>' +
+    '<path d="M37 29L43 85Q45 91 60 92Q75 91 77 85L83 29Z" fill="#f4e4bf"/>' +
+    '<path d="M40 43L45 83Q59 91 75 83L80 43Z" fill="#d99443"/>' +
+    '<ellipse cx="60" cy="43" rx="20" ry="5" fill="#edb765"/>' +
+    '<g fill="#f8e6bb" stroke="#cda978"><rect x="46" y="46" width="12" height="12" rx="3" transform="rotate(15 52 52)"/><rect x="61" y="58" width="12" height="12" rx="3" transform="rotate(-15 67 64)"/></g>' +
+    '<path d="M67 12L59 58" stroke="#718355" stroke-width="3" fill="none"/><circle cx="80" cy="29" r="11" fill="#e7ac4e"/><circle cx="80" cy="29" r="8" fill="#f6ce70"/><path d="M80 21V37M72 29H88M74 23L86 35M86 23L74 35" fill="none" stroke="#d5903f"/>' +
+    '<ellipse cx="60" cy="29" rx="23" ry="5" fill="none"/><path d="M44 39L49 78" stroke="#fff0d0" stroke-width="2.5"/>';
+  let drawing;
+  if (/бургер|burger/.test(title)) drawing = burger;
+  else if (/коктейль|лимонад|смузи|фреш|сок|айс|lemonade|smoothie/.test(title)) drawing = cold;
+  else if (/круассан|croissant/.test(title)) drawing = croissant;
+  else if (/чизкейк|cheesecake|торт|пирож|десерт/.test(title)) drawing = cheesecake;
+  else if (/пепперони|pepperoni/.test(title)) drawing = pizza(true);
+  else if (/маргарита|margherita/.test(title)) drawing = pizza(false);
+  else if (/облепих/.test(title)) drawing = teaCup(true);
+  else if (/жасмин|зел[её]ный чай/.test(title)) drawing = teaCup(false);
+  else if (/латте|раф|мокка/.test(title)) drawing = cup('#c18b54', rosetta);
+  else if (/капучино/.test(title)) drawing = cup('#ae703a', heart);
+  else if (/американо|эспрессо/.test(title)) drawing = cup('#754222', '<path d="M39 45Q46 39 57 40" fill="none" stroke="#c08b50" stroke-width="2"/>');
+  else if (/бургер/.test(group)) drawing = burger;
+  else if (/холодн/.test(group)) drawing = cold;
+  else if (/пицц/.test(group + title)) drawing = pizza(false);
+  else if (/чай/.test(group + title)) drawing = teaCup(false);
+  else if (/кофе/.test(group + title)) drawing = cup('#a96b39', heart);
+  else if (/десерт/.test(group)) drawing = cheesecake;
+  else drawing = '<g transform="translate(0 2)">' + saucer + '<ellipse cx="57" cy="64" rx="25" ry="12" fill="#e4bd76"/><g transform="translate(43 62) rotate(-20)">' + leaf + '</g><g transform="translate(59 59) rotate(20)">' + leaf + '</g></g>';
+  return '<svg class="dish-art" viewBox="0 0 120 104" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">' +
+    '<g stroke="#755137" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round">' + drawing + '</g></svg>';
+};
+
+document.querySelectorAll('main section .card').forEach(card => {
+  const pic = card.querySelector('.pic');
+  const name = card.querySelector('.n')?.textContent || '';
+  const category = card.closest('section')?.querySelector('h2')?.textContent || '';
+  if (pic) pic.innerHTML = dishIllustration(name, category);
+});
+
 (async () => {
   if (!SUPABASE_URL || !SUPABASE_KEY) return; // без настройки видны примеры
   const main = document.querySelector('main'), nav = document.querySelector('nav'), footer = document.querySelector('footer');
@@ -35,9 +127,13 @@
       const grid = el('div', 'grid');
       data.filter(d => d.category === cat).forEach(d => {
         const card = el('button', 'card'), pic = el('span', 'pic');
-        const img = el('img'); img.alt = ''; img.loading = 'lazy'; img.style.cssText = 'width:100%;height:100%;object-fit:cover';
-        img.src = d.photo_url || 'img/' + (ART[cat] || 'plate') + '.jpg?v=4'; // нет фото: наша картинка категории
-        pic.append(img);
+        if (d.photo_url) {
+          const img = el('img'); img.alt = ''; img.loading = 'lazy';
+          img.style.cssText = 'width:100%;height:100%;object-fit:cover';
+          img.src = d.photo_url;
+          img.onerror = () => { pic.innerHTML = dishIllustration(d.name, cat); };
+          pic.append(img);
+        } else pic.innerHTML = dishIllustration(d.name, cat);
         const som = T[l].som;
         const label = !d.available ? T[l].out : d.price2 != null ? `${d.size} ${d.price} / ${d.size2} ${d.price2} ${som}` : `${d.price} ${som}`;
         const name = tr(d, 'name', l);
