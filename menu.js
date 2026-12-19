@@ -1,6 +1,7 @@
 (async () => {
   if (!SUPABASE_URL || !SUPABASE_KEY) return; // без настройки видны примеры
   const main = document.querySelector('main'), nav = document.querySelector('nav'), footer = document.querySelector('footer');
+  const PLATE = '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#e7ddc0"/><circle cx="50" cy="50" r="38" fill="#fffdf6" stroke="#cfc6b4"/><circle cx="50" cy="50" r="27" fill="none" stroke="#d8cfb8"/><path d="M40 58C40 44 52 38 64 38C64 50 54 60 40 58ZM40 58L56 44" fill="#8fa070" stroke="#5b6a4e" stroke-width="1.5" stroke-linecap="round"/></svg>';
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const looks = {}; // рисунки из примеров: запасные картинки
   document.querySelectorAll('main section').forEach(s => {
@@ -23,7 +24,7 @@
     if (!data.length) { const e = el('h2', 'empty', T[l].soon); footer.before(e); return; }
     const m = document.querySelector('dialog'), q = s => m.querySelector(s);
     [...new Set(data.map(d => d.category))].forEach((cat, i) => {
-      const look = looks[cat] || Object.values(looks)[0];
+      const look = looks[cat] || { pic: PLATE };
       const first = data.find(d => d.category === cat), catName = tr(first, 'category', l);
       const link = el('a', '', catName); link.href = '#c' + i; nav.append(link);
       const sec = el('section'); sec.id = 'c' + i;
@@ -36,7 +37,7 @@
         const som = T[l].som;
         const label = !d.available ? T[l].out : d.price2 != null ? `${d.size} ${d.price} / ${d.size2} ${d.price2} ${som}` : `${d.price} ${som}`;
         const name = tr(d, 'name', l);
-        card.append(pic, el('span', 'n', name), el('span', 'pr', label));
+        card.append(pic, el('span', 'n', name), el('span', 'ds', tr(d, 'description', l)), el('span', 'pr', label));
         if (!d.available) card.style.opacity = .6;
         card.onclick = () => { q('.pic').innerHTML = pic.innerHTML; q('#t').textContent = name; q('#d').textContent = tr(d, 'description', l); q('#p').textContent = label; m.showModal(); };
         grid.append(card);
