@@ -1,3 +1,54 @@
+// Engraved line drawings for the beige card backgrounds.
+function dishBackground(name = '', category = '', id = '', miniature = false) {
+  const title = String(name).toLowerCase().replace(/ё/g, 'е');
+  const group = String(category).toLowerCase().replace(/ё/g, 'е');
+  let seed = 2166136261;
+  for (const ch of title + '|' + id) seed = Math.imul(seed ^ ch.codePointAt(0), 16777619) >>> 0;
+  const next = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+  const leaf = '<path d="M0 0Q-18-4-20-21Q-5-20 0 0ZM0 0L-16-17M0 0Q13-17 29-15Q24 0 0 0ZM2-1L24-12"/>';
+  const bean = '<ellipse rx="8" ry="12"/><path d="M1-11Q-7-4 0 1T-1 11"/>';
+  const branch = '<path d="M9 94Q38 66 76 12M29 73Q17 52 9 42M46 54Q66 54 91 38"/><g transform="translate(27 73) rotate(-35)">'+leaf+'</g><g transform="translate(46 53) rotate(-10)">'+leaf+'</g><g transform="translate(63 34) rotate(10)">'+leaf+'</g><g transform="translate(69 49) rotate(55)">'+leaf+'</g><circle cx="34" cy="71" r="4"/><circle cx="40" cy="65" r="4"/><circle cx="45" cy="71" r="4"/>';
+  const cup = '<path d="M16 51H69L65 70Q61 82 43 82Q25 82 21 70ZM69 55Q91 49 88 63Q86 75 67 74M12 86Q43 97 80 85"/><ellipse cx="43" cy="51" rx="27" ry="7"/><path d="M30 42Q21 34 31 24Q37 17 30 8M45 42Q36 33 46 23Q52 16 45 7M58 41Q51 34 59 27"/>';
+  const tomato = '<path d="M17 52Q12 36 29 31Q40 26 49 34Q60 27 72 35Q88 45 79 63Q70 79 49 79Q24 78 17 62Z"/><path d="M48 35L38 25L47 29L53 21L55 31L67 28L56 37L46 40L40 35ZM25 49Q26 40 34 38"/>';
+  const wheat = '<path d="M14 95Q40 53 70 9M36 59Q19 58 20 44Q32 44 36 59ZM42 50Q43 35 56 31Q56 45 42 50ZM50 38Q34 35 36 22Q48 25 50 38ZM58 26Q60 13 73 9Q70 22 58 26ZM67 14Q68 3 79 2Q78 11 67 14Z"/>';
+  const berries = '<path d="M25 78Q45 52 62 23M39 59Q58 55 75 45"/><g transform="translate(47 47) rotate(-20)">'+leaf+'</g><g transform="translate(60 33) rotate(25)">'+leaf+'</g><circle cx="32" cy="70" r="7"/><circle cx="43" cy="76" r="7"/><circle cx="47" cy="63" r="7"/><circle cx="62" cy="54" r="6"/><circle cx="72" cy="47" r="6"/>';
+  const citrus = '<circle cx="49" cy="51" r="28"/><circle cx="49" cy="51" r="23"/><path d="M49 28V74M26 51H72M33 35L65 67M65 35L33 67"/>';
+  const whisk = '<path d="M20 89L45 62M25 94L50 67M45 62Q36 49 53 27Q70 6 81 13Q91 23 70 44Q58 59 50 67ZM47 62Q54 34 81 13M50 65Q70 49 84 20"/>';
+  const egg = '<path d="M24 55Q31 38 44 41Q53 30 66 39Q82 36 88 51Q96 65 79 72Q67 82 49 73Q29 79 21 67Z"/><circle cx="49" cy="55" r="10"/><circle cx="70" cy="57" r="8"/>';
+  const bowl = '<path d="M13 46Q18 83 52 86Q86 82 91 46"/><ellipse cx="52" cy="46" rx="39" ry="15"/><path d="M24 46Q42 34 65 44T81 47M31 51Q48 41 66 52M39 30Q30 23 39 15M56 30Q47 22 56 13"/>';
+  const pizza = '<path d="M16 76L76 18Q90 33 91 47Z"/><path d="M16 76L91 47L88 55L20 82ZM70 24Q80 36 84 50"/><circle cx="54" cy="49" r="6"/><circle cx="70" cy="39" r="5"/><circle cx="42" cy="62" r="5"/>';
+  let main, accents;
+  if (/яичниц|омлет|яйц|завтрак|сырник|панкейк/.test(title)) { main=egg; accents=[wheat,leaf]; }
+  else if (/пицц|пеп+ерон|маргарит/.test(title+' '+group)) { main=pizza; accents=[tomato,branch,wheat]; }
+  else if (/латте|капучино|американо|эспрессо|кофе|раф|мокка/.test(title+' '+group)) { main=cup; accents=[branch,bean,wheat]; }
+  else if (/чай|облепих|жасмин/.test(title+' '+group)) { main=cup; accents=[leaf,citrus,berries]; }
+  else if (/десерт|чизкейк|круассан|торт|маффин|пирож/.test(title+' '+group)) { main=berries; accents=[whisk,wheat,citrus]; }
+  else if (/сок|лимонад|холодн|смузи|коктейль/.test(title+' '+group)) { main=citrus; accents=[berries,leaf]; }
+  else if (/салат|зелень/.test(title+' '+group)) { main=branch; accents=[tomato,leaf]; }
+  else if (/суп|рамен|борщ|паста|спагетти/.test(title+' '+group)) { main=bowl; accents=[leaf,tomato,wheat]; }
+  else if (/бургер|шаурм|сэндвич|тост|закуск/.test(title+' '+group)) { main=wheat; accents=[tomato,leaf,bean]; }
+  else { main=branch; accents=[wheat,bean,berries]; }
+  const angle = Math.round(next()*18-9);
+  const accent = accents[Math.floor(next()*accents.length)];
+  let drawing;
+  if (miniature) {
+    drawing = '<g transform="translate(-9 -14) rotate(-30 40 40) scale(.55)">'+accent+'</g><g transform="translate(75 76) rotate(135 40 40) scale(.52)">'+main+'</g>';
+  } else {
+    drawing = '<g transform="translate(82 16) rotate('+angle+' 45 45) scale(1.08)">'+main+'</g>'+
+      '<g transform="translate(157 88) rotate('+Math.round(next()*40-25)+' 40 40) scale(.55)">'+accent+'</g>'+
+      '<g transform="translate(41 87) rotate('+Math.round(next()*30-20)+' 40 40) scale(.34)">'+accents[Math.floor(next()*accents.length)]+'</g>';
+  }
+  const box = miniature ? '0 0 120 120' : '0 0 220 150';
+  const opacity = miniature ? '.25' : '.32';
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+box+'"><g fill="none" stroke="#80643c" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" opacity="'+opacity+'">'+drawing+'</g></svg>';
+  return 'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
+}
+
+function decorateDishCard(card, name, category, id = '') {
+  card.dataset.dishArt = '';
+  card.style.setProperty('--dish-bg', dishBackground(name, category, id));
+  card.style.setProperty('--dish-mini', dishBackground(name, category, id, true));
+}
 // Illustrations used when a dish has no photo.
 const baseDishIllustration = (name = '', category = '') => {
   const title = name.toLocaleLowerCase('ru');
@@ -172,6 +223,7 @@ document.querySelectorAll('main section .card').forEach(card => {
   const name = card.querySelector('.n')?.textContent || '';
   const category = card.closest('section')?.querySelector('h2')?.textContent || '';
   if (pic) pic.innerHTML = dishIllustration(name, category);
+  decorateDishCard(card, name, category);
 });
 
 (async () => {
@@ -221,6 +273,7 @@ document.querySelectorAll('main section .card').forEach(card => {
       data.filter(d => d.category === cat).forEach(d => {
         const card = el('button', 'card'), pic = el('span', 'pic');
         pic.innerHTML = dishIllustration(d.name, cat, d.id);
+        decorateDishCard(card, d.name, cat, d.id);
         const som = T[l].som;
         const label = !d.available ? T[l].out : d.price2 != null ? `${translateMenuSize(d.size, l)} ${d.price} / ${translateMenuSize(d.size2, l)} ${d.price2} ${som}` : `${d.price} ${som}`;
         const name = tr(d, 'name', l);
