@@ -2,6 +2,7 @@ const $ = s => document.querySelector(s);
 const say = t => { $('#msg').textContent = t; if (t) scrollTo(0, 0); };
 if (!SUPABASE_URL || !SUPABASE_KEY) { say('Сначала заполните config.js'); throw new Error('no config'); }
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const TR = ['category_en', 'name_en', 'description_en', 'category_ky', 'name_ky', 'description_ky'];
 const login = $('#login'), form = $('#dish'), f = form.elements;
 
 async function show() {
@@ -26,7 +27,7 @@ async function load() {
     const btn = (text, fn) => { const b = document.createElement('button'); b.textContent = text; b.onclick = fn; row.append(b); };
     btn('Изменить', () => {
       form.reset();
-      for (const k of ['id', 'category', 'name', 'description', 'size', 'price', 'size2', 'price2']) f[k].value = d[k] ?? '';
+      for (const k of ['id', 'category', 'name', 'description', 'size', 'price', 'size2', 'price2', ...TR]) f[k].value = d[k] ?? '';
       f.available.checked = d.available; $('#mode').textContent = 'Изменить: ' + d.name; form.scrollIntoView();
     });
     btn('Удалить', async () => {
@@ -52,6 +53,7 @@ form.onsubmit = async e => {
     const row = { category: f.category.value.trim(), name: f.name.value.trim(), description: f.description.value.trim(),
       size: f.size.value.trim(), price: +f.price.value, size2: f.size2.value.trim(),
       price2: f.price2.value === '' ? null : +f.price2.value, available: f.available.checked };
+    TR.forEach(k => row[k] = f[k].value.trim());
     if (f.photo.files[0]) {
       const path = Date.now() + '.jpg';
       const up = await db.storage.from('photos').upload(path, await shrink(f.photo.files[0]), { contentType: 'image/jpeg' });
