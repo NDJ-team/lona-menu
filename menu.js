@@ -21,12 +21,14 @@
   } catch (e) { note.textContent = T[LANG].fail; nav.textContent = ''; return; }
   note.remove();
   const tr = (d, k, l) => l === 'ru' ? d[k] : (d[k + '_' + l]?.trim() || translateMenuText(d[k], l));
+  const UNIT = { cm: { ru: 'см', en: 'cm', ky: 'см' }, ml: { ru: 'мл', en: 'ml', ky: 'мл' } };
+  const sizeLabel = (v, l) => { const s = String(v || '').trim(); if (/^\d+([.,]\d+)?$/.test(s)) return s + ' ' + UNIT[parseFloat(s.replace(',', '.')) <= 70 ? 'cm' : 'ml'][l]; return translateMenuSize(s, l); };
   let openDish = null;
   function render(l) {
     const dialog = document.querySelector('dialog');
     if (dialog.open && openDish) {
       const d = openDish, label = !d.available ? T[l].out : d.price2 != null ?
-        `${translateMenuSize(d.size, l)} ${d.price} / ${translateMenuSize(d.size2, l)} ${d.price2} ${T[l].som}` : `${d.price} ${T[l].som}`;
+        `${sizeLabel(d.size, l)} ${d.price} / ${sizeLabel(d.size2, l)} ${d.price2} ${T[l].som}` : `${d.price} ${T[l].som}`;
       dialog.querySelector('#t').textContent = tr(d, 'name', l);
       dialog.querySelector('#d').textContent = tr(d, 'description', l);
       dialog.querySelector('#p').textContent = label;
@@ -48,13 +50,18 @@
         img.src = d.photo_url || 'img/' + (ART[cat] || 'plate') + '.jpg?v=4'; // нет фото: наша картинка категории
         pic.append(img);
         const som = T[l].som;
-        const label = !d.available ? T[l].out : d.price2 != null ? `${translateMenuSize(d.size, l)} ${d.price} / ${translateMenuSize(d.size2, l)} ${d.price2} ${som}` : `${d.price} ${som}`;
+        const label = !d.available ? T[l].out : d.price2 != null ? `${sizeLabel(d.size, l)} ${d.price} / ${sizeLabel(d.size2, l)} ${d.price2} ${som}` : `${d.price} ${som}`;
         const name = tr(d, 'name', l);
-        card.append(pic, el('span', 'n', name), el('span', 'ds', tr(d, 'description', l)), el('span', 'pr', label));
-        if (!d.available) card.style.opacity = .6;
+        const body = el('span', 'body'), two = d.available && d.price2 != null;
+        const badge = el('span', 'badge', d.available ? `${d.price} ${som}` : T[l].out); if (!two) pic.append(badge);
+        body.append(el('span', 'n', name), el('span', 'orn'));
+        const desc = tr(d, 'description', l); if (desc) body.append(el('span', 'ds', desc));
+        if (two) { const chips = el('span', 'chips'); [[d.size, d.price], [d.size2, d.price2]].forEach(([s, p]) => { const c = el('span', 'chip'); if (s) c.append(el('i', '', sizeLabel(s, l))); c.append(el('b', '', `${p} ${som}`)); chips.append(c); }); body.append(chips); }
+        card.append(pic, body);
+        if (!d.available) card.classList.add('off');
         card.onclick = () => {
           openDish = d;
-          q('.pic').innerHTML = pic.innerHTML;
+          q('.pic').replaceChildren(img.cloneNode());
           q('#t').textContent = name; q('#d').textContent = tr(d, 'description', l); q('#p').textContent = label; m.showModal();
         };
         grid.append(card);
