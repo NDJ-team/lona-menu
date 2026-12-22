@@ -23,7 +23,7 @@ document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang
 
 // Common menu terms work even when a dish has no manually entered translation.
 const MENU_WORDS = [
-  ['Кофе','Coffee','Кофе'], ['Чай','Tea','Чай'], ['Холодные напитки','Cold drinks','Муздак суусундуктар'], ['Напитки','Drinks','Суусундуктар'], ['Милкшейки','Milkshakes','Милкшейктер'],
+  ['Кофе','Coffee','Кофе'], ['Чай','Tea','Чай'], ['Холодные напитки','Cold drinks','Муздак суусундуктар'], ['Напитки','Drinks','Суусундуктар'], ['Блюда','Dishes','Тамактар'], ['Милкшейки','Milkshakes','Милкшейктер'],
   ['Завтраки','Breakfasts','Эртең мененки тамактар'], ['Салаты','Salads','Салаттар'],
   ['Супы','Soups','Шорполор'], ['Паста','Pasta','Паста'], ['Пицца','Pizza','Пицца'],
   ['Бургеры','Burgers','Бургерлер'], ['Шаурма','Shawarma','Шаурма'], ['Роллы','Rolls','Роллдор'],

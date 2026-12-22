@@ -50,12 +50,13 @@
         img.src = d.photo_url || 'img/' + (ART[cat] || 'plate') + '.jpg?v=4'; // нет фото: наша картинка категории
         pic.append(img);
         const som = T[l].som;
-        const label = !d.available ? T[l].out : d.price2 != null ? `${sizeLabel(d.size, l)} ${d.price} / ${sizeLabel(d.size2, l)} ${d.price2} ${som}` : `${d.price} ${som}`;
+        const label = !d.available ? T[l].out : d.price2 != null ? `${sizeLabel(d.size, l)} ${d.price} / ${sizeLabel(d.size2, l)} ${d.price2} ${som}` : d.size ? `${sizeLabel(d.size, l)} · ${d.price} ${som}` : `${d.price} ${som}`;
         const name = tr(d, 'name', l);
         const body = el('span', 'body'), two = d.available && d.price2 != null;
         const badge = el('span', 'badge', d.available ? `${d.price} ${som}` : T[l].out); if (!two) pic.append(badge);
         body.append(el('span', 'n', name), el('span', 'orn'));
         const desc = tr(d, 'description', l); if (desc) body.append(el('span', 'ds', desc));
+        if (!two && d.available && d.size) { const chips = el('span', 'chips'), c = el('span', 'chip'); c.append(el('i', '', sizeLabel(d.size, l))); chips.append(c); body.append(chips); }
         if (two) { const chips = el('span', 'chips'); [[d.size, d.price], [d.size2, d.price2]].forEach(([s, p]) => { const c = el('span', 'chip'); if (s) c.append(el('i', '', sizeLabel(s, l))); c.append(el('b', '', `${p} ${som}`)); chips.append(c); }); body.append(chips); }
         card.append(pic, body);
         if (!d.available) card.classList.add('off');
