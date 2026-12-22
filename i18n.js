@@ -1,7 +1,7 @@
 const T = {
-  ru: { menu:'МЕНЮ', addr:'Улица 7 Апреля, 9 (блок), Бишкек', map:'Показать на карте', reviews:'Оставить отзыв', admin:'Вход для администратора', close:'Закрыть', out:'Нет в наличии', som:'сом', soon:'Меню скоро появится', loading:'Загружаем меню…', fail:'Не удалось загрузить меню. Обновите страницу.' },
-  en: { menu:'MENU', addr:'9, 7 Aprelya St (block), Bishkek', map:'View on map', reviews:'Leave a review', admin:'Admin login', close:'Close', out:'Out of stock', som:'KGS', soon:'The menu is coming soon', loading:'Loading the menu…', fail:'Could not load the menu. Please refresh.' },
-  ky: { menu:'МЕНЮ', addr:'7-Апрель көчөсү, 9 (блок), Бишкек', map:'Картадан көрүү', reviews:'Пикир калтыруу', admin:'Администратор кирүү', close:'Жабуу', out:'Азыр жок', som:'сом', soon:'Меню жакында чыгат', loading:'Меню жүктөлүүдө…', fail:'Меню жүктөлгөн жок. Баракты жаңыртыңыз.' }
+  ru: { menu:'МЕНЮ', addr:'Курманжан Датка 156/9', map:'Показать на карте', reviews:'Оставить отзыв', admin:'Вход для администратора', close:'Закрыть', out:'Нет в наличии', som:'сом', soon:'Меню скоро появится', loading:'Загружаем меню…', fail:'Не удалось загрузить меню. Обновите страницу.' },
+  en: { menu:'MENU', addr:'Kurmanzhan Datka 156/9', map:'View on map', reviews:'Leave a review', admin:'Admin login', close:'Close', out:'Out of stock', som:'KGS', soon:'The menu is coming soon', loading:'Loading the menu…', fail:'Could not load the menu. Please refresh.' },
+  ky: { menu:'МЕНЮ', addr:'Курманжан Датка 156/9', map:'Картадан көрүү', reviews:'Пикир калтыруу', admin:'Администратор кирүү', close:'Жабуу', out:'Азыр жок', som:'сом', soon:'Меню жакында чыгат', loading:'Меню жүктөлүүдө…', fail:'Меню жүктөлгөн жок. Баракты жаңыртыңыз.' }
 };
 let LANG = 'ru';
 try { const s = localStorage.getItem('lang'); if (T[s]) LANG = s; } catch (e) {}
