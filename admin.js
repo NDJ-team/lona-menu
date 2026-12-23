@@ -67,4 +67,19 @@ form.onsubmit = async e => {
     form.reset(); say('Сохранено'); load();
   } catch (err) { say('Не сохранено: ' + err.message); }
 };
+// смена email и пароля самим администратором
+$('#acct').onsubmit = async e => {
+  e.preventDefault();
+  const a = e.target.elements, em = a.newemail.value.trim(), p1 = a.p1.value, p2 = a.p2.value;
+  if (!em && !p1) return say('Введите новый email или новый пароль');
+  if (p1) {
+    if (p1 !== p2) return say('Пароли не совпадают');
+    if (p1.length < 10 || !/\d/.test(p1) || !/[A-Za-zА-Яа-я]/.test(p1) || /lona|1234|qwerty|password/i.test(p1)) return say('Пароль слишком простой: минимум 10 символов, буквы и цифры, без слова «lona» и цепочек вроде 1234');
+  }
+  const upd = {}; if (em) upd.email = em; if (p1) upd.password = p1;
+  const { error } = await db.auth.updateUser(upd);
+  if (error) return say('Не получилось: ' + error.message);
+  e.target.reset();
+  say((em ? 'Письмо для подтверждения отправлено на новый email: перейдите по ссылке в нём. ' : '') + (p1 ? 'Пароль изменён.' : ''));
+};
 show();

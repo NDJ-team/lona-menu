@@ -5,12 +5,12 @@
 form,.row{background:#f5eedc;color:#3c4832;border-radius:14px;padding:14px;margin-bottom:12px}
 input,textarea,select,button{font:inherit;width:100%;padding:10px;margin:4px 0;border:1px solid #8a8f70;border-radius:10px;background:#fffdf6;color:#3c4832}
 button{background:#4f5c43;color:#f5eedc;cursor:pointer}.two{display:flex;gap:8px}[hidden]{display:none}
-</style></head><body>
+.acct{margin:0 0 12px;color:#f5eedc}.acct summary{cursor:pointer;padding:8px 0}.acct form{background:#f5eedc;border-radius:14px;padding:14px;margin-top:6px}</style></head><body>
 <p><a href="index.html" style="color:#f5eedc">← На сайт</a></p><h1>Админ-панель «Лона»</h1><p id="msg" role="status"></p>
 <form id="login" hidden><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Пароль" required><button>Войти</button></form>
 <div id="panel" hidden>
 <form id="dish"><b id="mode">Новое блюдо</b><input type="hidden" name="id">
-<input name="category" list="cats" placeholder="Категория" required><datalist id="cats"><option>Кофе<option>Чай<option>Напитки<option>Милкшейки<option>Холодные напитки<option>Завтраки<option>Салаты<option>Супы<option>Паста<option>Пицца<option>Бургеры<option>Шаурма<option>Роллы<option>Рамен<option>Закуски<option>Десерты</datalist>
+<input name="category" list="cats" placeholder="Категория" required><datalist id="cats"><option>Кофе<option>Чай<option>Блюда<option>Напитки<option>Милкшейки<option>Холодные напитки<option>Завтраки<option>Салаты<option>Супы<option>Паста<option>Пицца<option>Бургеры<option>Шаурма<option>Роллы<option>Рамен<option>Закуски<option>Десерты</datalist>
 <input name="name" placeholder="Название" required><textarea name="description" placeholder="Описание"></textarea>
 <div class="two"><input name="size" placeholder="Размер (необязательно)"><input name="price" type="number" min="0" placeholder="Цена, сом" required></div>
 <div class="two"><input name="size2" placeholder="Второй размер"><input name="price2" type="number" min="0" placeholder="Вторая цена"></div>
@@ -20,6 +20,11 @@ button{background:#4f5c43;color:#f5eedc;cursor:pointer}.two{display:flex;gap:8px
 <label>Фото<input name="photo" type="file" accept="image/*"></label>
 <label><input name="available" type="checkbox" checked style="width:auto"> В наличии</label>
 <button>Сохранить</button><button type="reset">Очистить</button></form>
+<details class="acct"><summary>Сменить email и пароль администратора</summary>
+<form id="acct"><input name="newemail" type="email" placeholder="Новый email (если нужно)" autocomplete="email">
+<input name="p1" type="password" placeholder="Новый пароль (минимум 10 символов)" autocomplete="new-password">
+<input name="p2" type="password" placeholder="Повторите пароль" autocomplete="new-password">
+<button>Сохранить</button></form></details>
 <div id="list"></div><button id="out">Выйти</button></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script><script src="admin.js"></script></body></html>
