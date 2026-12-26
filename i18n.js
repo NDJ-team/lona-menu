@@ -3,6 +3,9 @@ const T = {
   en: { menu:'MENU', addr:'Kurmanzhan Datka 156/9', map:'View on map', reviews:'Leave a review', admin:'Admin login', close:'Close', out:'Out of stock', som:'KGS', soon:'The menu is coming soon', loading:'Loading the menu…', fail:'Could not load the menu. Please refresh.' },
   ky: { menu:'МЕНЮ', addr:'Курманжан Датка 156/9', map:'Картадан көрүү', reviews:'Пикир калтыруу', admin:'Администратор кирүү', close:'Жабуу', out:'Азыр жок', som:'сом', soon:'Меню жакында чыгат', loading:'Меню жүктөлүүдө…', fail:'Меню жүктөлгөн жок. Баракты жаңыртыңыз.' }
 };
+Object.assign(T.ru,{promoTag:'Акция',promoTitle:'Вафли за 50 сом',promoText:'При покупке кофе',promoNote:'За 50 сом при покупке кофе'});
+Object.assign(T.en,{promoTag:'Special offer',promoTitle:'Waffles for 50 KGS',promoText:'With any coffee purchase',promoNote:'50 KGS with a coffee purchase'});
+Object.assign(T.ky,{promoTag:'Акция',promoTitle:'Вафли 50 сом',promoText:'Кофе сатып алганда',promoNote:'Кофе менен 50 сом'});
 let LANG = 'ru';
 try { const s = localStorage.getItem('lang'); if (T[s]) LANG = s; } catch (e) {}
 function setLang(l) {
