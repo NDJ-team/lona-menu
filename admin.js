@@ -20,8 +20,9 @@ $('#out').onclick = async () => { await db.auth.signOut(); show(); };
 async function load() {
   const { data, error } = await db.from('dishes').select('*').order('category').order('id');
   if (error) return say('Ошибка загрузки: ' + error.message);
+  renderPromoAdmin(data.filter(d => d.category === PROMO_CATEGORY));
   $('#list').textContent = '';
-  data.forEach(d => {
+  data.filter(d => d.category !== PROMO_CATEGORY).forEach(d => {
     const row = document.createElement('div'); row.className = 'row';
     row.append(`${d.category}: ${d.name}, ${d.price} сом${d.available ? '' : ' (нет в наличии)'}`);
     const btn = (text, fn) => { const b = document.createElement('button'); b.textContent = text; b.onclick = fn; row.append(b); };
@@ -81,5 +82,57 @@ $('#acct').onsubmit = async e => {
   if (error) return say('Не получилось: ' + error.message);
   e.target.reset();
   say((em ? 'Письмо для подтверждения отправлено на новый email: перейдите по ссылке в нём. ' : '') + (p1 ? 'Пароль изменён.' : ''));
+};
+const PROMO_CATEGORY = '__promotions';
+const defaultPromo = {name:'Вафли за 50 сом',name_en:'Waffles for 50 KGS',name_ky:'Вафли 50 сом',
+  description:'При покупке кофе',description_en:'With any coffee purchase',description_ky:'Кофе сатып алганда',
+  size:'coffee-waffle',available:true};
+const pf = $('#promo-form'), pe = pf.elements;
+const promoFields = ['name','description','name_en','description_en','name_ky','description_ky'];
+async function writePromo(id, row) {
+  const q = id ? db.from('dishes').update(row).eq('id',id) : db.from('dishes').insert({...row,category:PROMO_CATEGORY,price:0});
+  const {data,error} = await q.select();
+  if (error || !data?.length) throw error || new Error('Не сохранено');
+}
+function renderPromoAdmin(records) {
+  const list = $('#promo-list'); list.replaceChildren();
+  if (!records.some(d => d.size === 'coffee-waffle')) records.unshift(defaultPromo);
+  records.forEach(d => {
+    const row = document.createElement('div'); row.className = 'row';
+    const label = document.createElement('label'), toggle = document.createElement('input');
+    toggle.type = 'checkbox'; toggle.style.width = 'auto'; toggle.checked = !!d.available;
+    label.append(toggle, ' ' + d.name); row.append(label);
+    toggle.onchange = async () => {
+      toggle.disabled = true;
+      try {
+        const changes = d.id ? {available:toggle.checked} : {...defaultPromo,available:toggle.checked};
+        await writePromo(d.id,changes); say('Состояние акции сохранено'); load();
+      } catch (e) { toggle.checked = !!d.available; toggle.disabled = false; say('Ошибка: ' + e.message); }
+    };
+    const edit = document.createElement('button'); edit.type = 'button'; edit.textContent = 'Изменить';
+    edit.onclick = () => {
+      pf.reset(); pe.id.value = d.id ?? ''; pe.marker.value = d.size === 'coffee-waffle' ? d.size : '';
+      promoFields.forEach(k => pe[k].value = d[k] ?? '');
+      pe.available.checked = !!d.available; $('#promo-mode').textContent = 'Изменить акцию';
+      pf.scrollIntoView();
+    };
+    row.append(edit); list.append(row);
+  });
+}
+pf.onreset = () => { pe.id.value = ''; pe.marker.value = ''; $('#promo-mode').textContent = 'Новая акция'; };
+pf.onsubmit = async e => {
+  e.preventDefault();
+  try {
+    const row = {size:pe.marker.value,available:pe.available.checked};
+    promoFields.forEach(k => row[k] = pe[k].value.trim());
+    if (pe.photo.files[0]) {
+      const path = Date.now() + '.jpg';
+      const up = await db.storage.from('photos').upload(path,await shrink(pe.photo.files[0]),{contentType:'image/jpeg'});
+      if (up.error) throw up.error;
+      row.photo_url = db.storage.from('photos').getPublicUrl(path).data.publicUrl;
+    }
+    await writePromo(pe.id.value,row);
+    pf.reset(); say('Акция сохранена'); load();
+  } catch (e) { say('Ошибка: ' + e.message); }
 };
 show();

@@ -20,6 +20,18 @@ button{background:#4f5c43;color:#f5eedc;cursor:pointer}.two{display:flex;gap:8px
 <label>Фото<input name="photo" type="file" accept="image/*"></label>
 <label><input name="available" type="checkbox" checked style="width:auto"> В наличии</label>
 <button>Сохранить</button><button type="reset">Очистить</button></form>
+<details class="acct" id="promo-panel"><summary>Акции и спецпредложения</summary>
+<div id="promo-list"></div>
+<form id="promo-form"><b id="promo-mode">Новая акция</b>
+<input name="id" type="hidden"><input name="marker" type="hidden">
+<input name="name" placeholder="Название акции" required>
+<textarea name="description" placeholder="Условия акции" required></textarea>
+<details><summary>Переводы</summary>
+<input name="name_en" placeholder="Название (English)"><textarea name="description_en" placeholder="Условия (English)"></textarea>
+<input name="name_ky" placeholder="Аталышы (кыргызча)"><textarea name="description_ky" placeholder="Шарттары (кыргызча)"></textarea></details>
+<label>Фото для баннера<input name="photo" type="file" accept="image/*"></label>
+<label><input name="available" type="checkbox" checked style="width:auto"> Акция включена</label>
+<button>Сохранить акцию</button><button type="reset">Новая акция</button></form></details>
 <details class="acct"><summary>Сменить email и пароль администратора</summary>
 <form id="acct"><input name="newemail" type="email" placeholder="Новый email (если нужно)" autocomplete="email">
 <input name="p1" type="password" placeholder="Новый пароль (минимум 10 символов)" autocomplete="new-password">
@@ -27,4 +39,4 @@ button{background:#4f5c43;color:#f5eedc;cursor:pointer}.two{display:flex;gap:8px
 <button>Сохранить</button></form></details>
 <div id="list"></div><button id="out">Выйти</button></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js"></script><script src="admin.js"></script></body></html>
+<script src="config.js"></script><script src="admin.js?v=2"></script></body></html>

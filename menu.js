@@ -22,11 +22,35 @@
     data = res.data;
   } catch (e) { note.textContent = T[LANG].fail; nav.textContent = ''; return; }
   note.remove();
+  const PROMO_CATEGORY = '__promotions';
+  const defaultPromo = {name:'Вафли за 50 сом',name_en:'Waffles for 50 KGS',name_ky:'Вафли 50 сом',
+    description:'При покупке кофе',description_en:'With any coffee purchase',description_ky:'Кофе сатып алганда',
+    size:'coffee-waffle',available:true};
+  const promos = data.filter(d => d.category === PROMO_CATEGORY);
+  if (!promos.some(d => d.size === 'coffee-waffle')) promos.unshift(defaultPromo);
+  data = data.filter(d => d.category !== PROMO_CATEGORY);
   const tr = (d, k, l) => l === 'ru' ? d[k] : (d[k + '_' + l]?.trim() || translateMenuText(d[k], l));
   const UNIT = { cm: { ru: 'см', en: 'cm', ky: 'см' }, ml: { ru: 'мл', en: 'ml', ky: 'мл' } };
   const sizeLabel = (v, l) => { const s = String(v || '').trim(); if (/^\d+([.,]\d+)?$/.test(s)) return s + ' ' + UNIT[parseFloat(s.replace(',', '.')) <= 70 ? 'cm' : 'ml'][l]; return translateMenuSize(s, l); };
   let openDish = null;
+  function renderPromos(l) {
+    const host = document.querySelector('#promotions');
+    host.replaceChildren();
+    promos.filter(p => p.available).forEach(p => {
+      const banner = el('aside','coffee-promo');
+      const photos = p.photo_url ? [p.photo_url] : p.size === 'coffee-waffle' ? ['promo-coffee.jpg','promo-waffle.jpg'] : [];
+      if (photos.length) {
+        const strip = el('div','promo-photos');
+        if (photos.length === 1) strip.style.gridTemplateColumns = '1fr';
+        photos.forEach(src => { const img = el('img'); img.alt = ''; img.src = src; img.decoding = 'async'; strip.append(img); });
+        banner.append(strip);
+      }
+      const copy = el('div','promo-copy'), title = el('h2','',tr(p,'name',l)), desc = el('p','',tr(p,'description',l));
+      copy.append(el('span','promo-tag',T[l].promoTag),title,desc); banner.append(copy); host.append(banner);
+    });
+  }
   function render(l) {
+    renderPromos(l);
     const dialog = document.querySelector('dialog');
     if (dialog.open && openDish) {
       const d = openDish, label = !d.available ? T[l].out : d.price2 != null ?
@@ -57,7 +81,7 @@
         const body = el('span', 'body'), two = d.available && d.price2 != null;
         const badge = el('span', 'badge', d.available ? `${d.price} ${som}` : T[l].out); if (!two) pic.append(badge);
         body.append(el('span', 'n', name), el('span', 'orn'));
-        const waffleOffer = window.LONA_COFFEE_PROMO && d.available && /вафл|вафел|waffle/i.test([d.name,d.name_en,d.name_ky].join(' '));
+        const waffleOffer = promos.some(p => p.available && p.size === 'coffee-waffle') && d.available && /вафл|вафел|waffle/i.test([d.name,d.name_en,d.name_ky].join(' '));
         if (waffleOffer) body.append(el('span', 'promo-note', T[l].promoNote));
         const desc = tr(d, 'description', l); if (desc) body.append(el('span', 'ds', desc));
         if (!two && d.available && d.size) { const chips = el('span', 'chips'), c = el('span', 'chip'); c.append(el('i', '', sizeLabel(d.size, l))); chips.append(c); body.append(chips); }
