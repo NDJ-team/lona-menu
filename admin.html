@@ -5,7 +5,7 @@
 form,.row{background:#f5eedc;color:#3c4832;border-radius:14px;padding:14px;margin-bottom:12px}
 input,textarea,select,button{font:inherit;width:100%;padding:10px;margin:4px 0;border:1px solid #8a8f70;border-radius:10px;background:#fffdf6;color:#3c4832}
 button{background:#4f5c43;color:#f5eedc;cursor:pointer}.two{display:flex;gap:8px}[hidden]{display:none}
-.acct{margin:0 0 12px;color:#f5eedc}.acct summary{cursor:pointer;padding:8px 0}.acct form{background:#f5eedc;border-radius:14px;padding:14px;margin-top:6px}</style></head><body>
+.acct{margin:0 0 12px;color:#f5eedc}.acct summary{cursor:pointer;padding:8px 0}.acct form{background:#f5eedc;border-radius:14px;padding:14px;margin-top:6px}.bar-edit-item{border-bottom:1px solid #a5a98e;padding:8px 0}.bar-edit-item details{padding:4px 0}.acct fieldset{border:1px solid #a5a98e;border-radius:10px;margin:10px 0;padding:10px}.acct legend{font-weight:bold}.acct #bar-status{color:#f5eedc}</style></head><body>
 <p><a href="index.html" style="color:#f5eedc">← На сайт</a></p><h1>Админ-панель «Лона»</h1><p id="msg" role="status"></p>
 <form id="login" hidden><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Пароль" required><button>Войти</button></form>
 <div id="panel" hidden>
@@ -20,6 +20,10 @@ button{background:#4f5c43;color:#f5eedc;cursor:pointer}.two{display:flex;gap:8px
 <label>Фото<input name="photo" type="file" accept="image/*"></label>
 <label><input name="available" type="checkbox" checked style="width:auto"> В наличии</label>
 <button>Сохранить</button><button type="reset">Очистить</button></form>
+<details class="acct" id="bar-editor"><summary>Редактировать бар</summary>
+<p>Измените напитки и цены, затем сохраните весь список.</p>
+<div id="bar-fields"></div><button type="button" id="bar-save">Сохранить бар</button>
+<p id="bar-status" role="status"></p></details>
 <details class="acct" id="promo-panel"><summary>Акции и спецпредложения</summary>
 <div id="promo-list"></div>
 <form id="promo-form"><b id="promo-mode">Новая акция</b>
@@ -39,4 +43,4 @@ button{background:#4f5c43;color:#f5eedc;cursor:pointer}.two{display:flex;gap:8px
 <button>Сохранить</button></form></details>
 <div id="list"></div><button id="out">Выйти</button></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js"></script><script src="admin.js?v=2"></script></body></html>
+<script src="config.js"></script><script src="bar-data.js?v=1"></script><script src="bar-editor.js?v=1"></script><script src="admin.js?v=3"></script></body></html>

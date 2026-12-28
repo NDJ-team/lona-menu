@@ -1,42 +1,14 @@
 // Text-only bar menu
 (() => {
-  const words = {
-    title:['Бар','Bar','Бар'],
-    coffee:['Кофе','Coffee','Кофе'], tea:['Чай','Tea','Чай'],
-    lemonade:['Лимонады','Lemonades','Лимонаддар'], soda:['Газированные напитки','Soft drinks','Газдалган суусундуктар'],
-    mors:['Морс','Berry drink','Морс'], shakes:['Милкшейки','Milkshakes','Милкшейктер'],
-    sizes:['Стандарт / большой','Regular / large','Стандарт / чоң']
+  const {words} = window.LONA_BAR_DEFAULTS;
+  let groups = window.LONA_BAR_DEFAULTS.groups;
+  window.setBarMenuData = function(raw) {
+    if (!raw) return;
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed.groups) && parsed.groups.every(g => Array.isArray(g) && words[g[0]] && Array.isArray(g[2]))) groups = parsed.groups;
+    } catch (e) {}
   };
-  const groups = [
-    ['coffee','sizes',[
-      [['Латте','Latte','Латте'],'250 / 280'],
-      [['Американо','Americano','Американо'],'150 / 190'],
-      [['Айс американо','Iced Americano','Муздак американо'],'200 / 220'],
-      [['Айс латте','Iced latte','Муздак латте'],'280'],
-      [['Флэт уайт','Flat white','Флэт уайт'],'250'],
-      [['Эспрессо','Espresso','Эспрессо'],'140'],
-      [['Эспрессо двойной','Double espresso','Кош эспрессо'],'190'],
-      [['Раф','Raf coffee','Раф'],'290']
-    ]],
-    ['tea','',[
-      [['Чёрный','Black tea','Кара чай'],'150'], [['Зелёный','Green tea','Көк чай'],'150'],
-      [['Айс-ти чёрный (0,5 л)','Black iced tea (0.5 L)','Муздак кара чай (0,5 л)'],'300'],
-      [['Айс-ти зелёный (0,5 л)','Green iced tea (0.5 L)','Муздак көк чай (0,5 л)'],'300'],
-      [['Ташкентский','Tashkent tea','Ташкент чайы'],'350'], [['Ягодный','Berry tea','Мөмө чай'],'350'],
-      [['Облепиховый','Sea buckthorn tea','Чычырканак чайы'],'350']
-    ]],
-    ['lemonade','0,5 л / 1 л',[
-      [['Манго-маракуйя','Mango passion fruit','Манго-маракуйя'],'200 / 400'],
-      [['Мохито','Mojito','Мохито'],'200 / 400'],
-      [['Клубничный мохито','Strawberry mojito','Кулпунай мохитосу'],'200 / 400'],
-      [['Ягодный','Berry lemonade','Мөмө лимонады'],'200 / 400']
-    ]],
-    ['soda','1 л / 1,5 л',[
-      [['Coca-Cola','Coca-Cola','Coca-Cola'],'200 / 250'], [['Fanta','Fanta','Fanta'],'200 / 250']
-    ]],
-    ['mors','0,25 л / 0,5 л / 1 л',[[['Вишнёвый','Cherry','Алчалуу'],'120 / 200 / 300']]],
-    ['shakes','',[[['Ванильный','Vanilla','Ванилдүү'],'350'],[['Клубничный','Strawberry','Кулпунай'],'350']]]
-  ];
   const langs = {ru:0,en:1,ky:2};
   function node(tag,cls,text) {
     const n = document.createElement(tag);
@@ -52,10 +24,13 @@
     groups.forEach(([key,units,rows]) => {
       const group = node('div','bar-group');
       group.append(node('h3','',words[key][i]));
-      if (units) group.append(node('p','bar-units',units === 'sizes' ? words.sizes[i] : i === 1 ? units.replaceAll(' л',' L').replaceAll(',','.') : units));
+      if (units) {
+        const label = Array.isArray(units) ? (units[i] || units[0]) : units === 'sizes' ? words.sizes[i] : units;
+        group.append(node('p','bar-units',i === 1 ? label.replaceAll(' л',' L').replaceAll(',','.') : label));
+      }
       rows.forEach(([name,price]) => {
         const line = node('div','bar-line');
-        line.append(node('span','',name[i]),node('span','bar-dots'),node('span','bar-price',price + ' ' + ['сом','KGS','сом'][i]));
+        line.append(node('span','',(name[i] || name[0])),node('span','bar-dots'),node('span','bar-price',price + ' ' + ['сом','KGS','сом'][i]));
         group.append(line);
       });
       bar.append(group);

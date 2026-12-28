@@ -20,9 +20,10 @@ $('#out').onclick = async () => { await db.auth.signOut(); show(); };
 async function load() {
   const { data, error } = await db.from('dishes').select('*').order('category').order('id');
   if (error) return say('Ошибка загрузки: ' + error.message);
+  window.renderBarEditor(data.find(d => d.category === '__bar_menu'));
   renderPromoAdmin(data.filter(d => d.category === PROMO_CATEGORY));
   $('#list').textContent = '';
-  data.filter(d => d.category !== PROMO_CATEGORY).forEach(d => {
+  data.filter(d => d.category !== PROMO_CATEGORY && d.category !== '__bar_menu').forEach(d => {
     const row = document.createElement('div'); row.className = 'row';
     row.append(`${d.category}: ${d.name}, ${d.price} сом${d.available ? '' : ' (нет в наличии)'}`);
     const btn = (text, fn) => { const b = document.createElement('button'); b.textContent = text; b.onclick = fn; row.append(b); };

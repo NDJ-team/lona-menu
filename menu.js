@@ -26,9 +26,10 @@
   const defaultPromo = {name:'Вафли за 50 сом',name_en:'Waffles for 50 KGS',name_ky:'Вафли 50 сом',
     description:'При покупке кофе',description_en:'With any coffee purchase',description_ky:'Кофе сатып алганда',
     size:'coffee-waffle',available:true};
+  window.setBarMenuData(data.find(d => d.category === '__bar_menu')?.description);
   const promos = data.filter(d => d.category === PROMO_CATEGORY);
   if (!promos.some(d => d.size === 'coffee-waffle')) promos.unshift(defaultPromo);
-  data = data.filter(d => d.category !== PROMO_CATEGORY && !/кап[п]?уч[ч]?ино|capp?uccino/i.test([d.name,d.name_en,d.name_ky].join(' ')));
+  data = data.filter(d => d.category !== PROMO_CATEGORY && d.category !== '__bar_menu' && !/кап[п]?уч[ч]?ино|capp?uccino/i.test([d.name,d.name_en,d.name_ky].join(' ')));
   const tr = (d, k, l) => l === 'ru' ? d[k] : (d[k + '_' + l]?.trim() || translateMenuText(d[k], l));
   const UNIT = { cm: { ru: 'см', en: 'cm', ky: 'см' }, ml: { ru: 'мл', en: 'ml', ky: 'мл' } };
   const sizeLabel = (v, l) => { const s = String(v || '').trim(); if (/^\d+([.,]\d+)?$/.test(s)) return s + ' ' + UNIT[parseFloat(s.replace(',', '.')) <= 70 ? 'cm' : 'ml'][l]; return translateMenuSize(s, l); };
