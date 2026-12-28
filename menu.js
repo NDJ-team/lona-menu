@@ -28,7 +28,7 @@
     size:'coffee-waffle',available:true};
   const promos = data.filter(d => d.category === PROMO_CATEGORY);
   if (!promos.some(d => d.size === 'coffee-waffle')) promos.unshift(defaultPromo);
-  data = data.filter(d => d.category !== PROMO_CATEGORY);
+  data = data.filter(d => d.category !== PROMO_CATEGORY && !/кап[п]?уч[ч]?ино|capp?uccino/i.test([d.name,d.name_en,d.name_ky].join(' ')));
   const tr = (d, k, l) => l === 'ru' ? d[k] : (d[k + '_' + l]?.trim() || translateMenuText(d[k], l));
   const UNIT = { cm: { ru: 'см', en: 'cm', ky: 'см' }, ml: { ru: 'мл', en: 'ml', ky: 'мл' } };
   const sizeLabel = (v, l) => { const s = String(v || '').trim(); if (/^\d+([.,]\d+)?$/.test(s)) return s + ' ' + UNIT[parseFloat(s.replace(',', '.')) <= 70 ? 'cm' : 'ml'][l]; return translateMenuSize(s, l); };
@@ -61,7 +61,7 @@
     }
     nav.textContent = '';
     document.querySelectorAll('main section, main .empty').forEach(s => s.remove());
-    if (!data.length) { const e = el('h2', 'empty', T[l].soon); footer.before(e); return; }
+    if (!data.length) { const e = el('h2', 'empty', T[l].soon); footer.before(e); window.renderBarMenu(l); return; }
     const m = document.querySelector('dialog'), q = s => m.querySelector(s);
     [...new Set(data.map(d => d.category))].forEach((cat, i) => {
       const look = looks[cat] || { pic: PLATE };
@@ -97,6 +97,7 @@
       });
       sec.append(h, grid); footer.before(sec);
     });
+    window.renderBarMenu(l);
   }
   window.onLang = render; render(LANG);
 })();
