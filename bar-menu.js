@@ -1,7 +1,7 @@
 // Text-only bar menu
 (() => {
   const words = {
-    title:['Меню бара','Bar menu','Бар менюсу'],
+    title:['Бар','Bar','Бар'],
     coffee:['Кофе','Coffee','Кофе'], tea:['Чай','Tea','Чай'],
     lemonade:['Лимонады','Lemonades','Лимонаддар'], soda:['Газированные напитки','Soft drinks','Газдалган суусундуктар'],
     mors:['Морс','Berry drink','Морс'], shakes:['Милкшейки','Milkshakes','Милкшейктер'],
